@@ -1,0 +1,25 @@
+seed: 42
+ignore_index: 255
+num_classes: 19
+output_dir: results/raw
+
+models:
+  segformer:
+    # MMSegmentation config + checkpoint downloaded with `mim download`:
+    #   mim download mmsegmentation \
+    #     --config segformer_mit-b1_8xb1-160k_cityscapes-1024x1024 \
+    #     --dest checkpoints/segformer_b1
+    config: checkpoints/segformer_b1/segformer_mit-b1_8xb1-160k_cityscapes-1024x1024.py
+    checkpoint: checkpoints/segformer_b1/segformer_mit-b1_8x1_1024x1024_160k_cityscapes_20211208_064213-655c7b3f.pth
+    device: cuda:0
+
+datasets:
+  acdc:
+    image_glob: data/acdc/rgb_anon/*/val/*/*_rgb_anon.png
+    label_glob: data/acdc/gt/*/val/*/*_gt_labelTrainIds.png
+    remap_bdd: false
+
+  kitti:
+    image_glob: data/kitti/training/image_2/*.png
+    label_glob: data/kitti/training/semantic_trainid/*.png
+    remap_bdd: false

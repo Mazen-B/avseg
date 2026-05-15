@@ -1,0 +1,5 @@
+model,condition,mIoU
+segformer,fog,0.6708299958137167
+segformer,night,0.18889753301079787
+segformer,rain,0.5439680671938579
+segformer,snow,0.5200696041861482

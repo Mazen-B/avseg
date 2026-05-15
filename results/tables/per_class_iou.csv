@@ -1,0 +1,39 @@
+model,dataset,class,IoU
+segformer,acdc,road,0.8116122125258846
+segformer,acdc,sidewalk,0.3890757729408905
+segformer,acdc,building,0.6447261796943453
+segformer,acdc,wall,0.23749291269398232
+segformer,acdc,fence,0.2625736877217237
+segformer,acdc,pole,0.45315511135638203
+segformer,acdc,traffic light,0.6178162122659643
+segformer,acdc,traffic sign,0.46538685930148527
+segformer,acdc,vegetation,0.7270781312352245
+segformer,acdc,terrain,0.21913562249275098
+segformer,acdc,sky,0.7936008685880729
+segformer,acdc,person,0.46989686787501367
+segformer,acdc,rider,0.24838077042762136
+segformer,acdc,car,0.6633584520748983
+segformer,acdc,truck,0.5203106583969633
+segformer,acdc,bus,0.42609984693163105
+segformer,acdc,train,0.398171366079002
+segformer,acdc,motorcycle,0.3299400910615864
+segformer,acdc,bicycle,0.2756427246223165
+segformer,kitti,road,0.8842114071565538
+segformer,kitti,sidewalk,0.43928629072722825
+segformer,kitti,building,0.848699929751391
+segformer,kitti,wall,0.35967835140194476
+segformer,kitti,fence,0.4684337714749937
+segformer,kitti,pole,0.5943878215032506
+segformer,kitti,traffic light,0.7170226862258094
+segformer,kitti,traffic sign,0.7382750708204996
+segformer,kitti,vegetation,0.9098554478789787
+segformer,kitti,terrain,0.6202588994089222
+segformer,kitti,sky,0.9541010129810441
+segformer,kitti,person,0.6586466440132998
+segformer,kitti,rider,0.4453201637181612
+segformer,kitti,car,0.8877795803739102
+segformer,kitti,truck,0.4813361176475782
+segformer,kitti,bus,0.5859142378996327
+segformer,kitti,train,0.7479917438357693
+segformer,kitti,motorcycle,0.5231867618602789
+segformer,kitti,bicycle,0.5573786287491913

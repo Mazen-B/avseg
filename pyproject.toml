@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "avseg"
+version = "0.1.0"
+description = "Cross-dataset semantic segmentation evaluation for autonomous driving."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Mazen B." }]
+keywords = [
+  "semantic-segmentation",
+  "autonomous-driving",
+  "domain-shift",
+  "cityscapes",
+  "acdc",
+  "bdd100k",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+dependencies = [
+  "numpy>=1.23,<2",
+  "Pillow>=9.0",
+  "PyYAML>=6.0",
+  "tqdm>=4.64",
+]
+
+[project.optional-dependencies]
+report = [
+  "pandas>=1.5",
+  "matplotlib>=3.7",
+  "Jinja2>=3.0",
+]
+inference = [
+  # PyTorch / MMSegmentation are intentionally not pinned here. They have
+  # CUDA-version-specific install paths and must follow the official guides.
+  # See README -> "Installing PyTorch and MMSegmentation".
+]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "ruff>=0.4",
+  "mypy>=1.7",
+]
+
+[project.scripts]
+avseg-evaluate = "avseg.cli.evaluate:main"
+avseg-report = "avseg.cli.report:main"
+
+[project.urls]
+Homepage = "https://github.com/Mazen-B/avseg"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+filterwarnings = [
+  "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM", "RUF"]
+ignore = ["E501"]  # line length handled by formatter
+
+[tool.mypy]
+python_version = "3.10"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
